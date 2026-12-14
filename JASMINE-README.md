@@ -3,6 +3,14 @@
 **Jasmine Siege** = ธงอาณาเขต + ธง Raid/สงคราม + ระบบกิลด์ (GUI) ฝังอยู่ในซอร์สของ ProtectionStones
 build ได้ jar ไฟล์เดียวด้วย `mvn package` (JDK 25) หรือใช้ `.github/workflows/build.yml` บน GitHub
 
+## Build บน GitHub (แก้ปัญหา Maven/JDK คนละรุ่นแล้ว)
+สาเหตุที่ build ไม่ผ่านรอบก่อน และสิ่งที่แก้:
+- workflow เดิมของ PS (`maven.yml`) ใช้ **JDK 21** แต่ `pom.xml` ต้องใช้ **Java 25** → ลบ workflow เก่า (`maven.yml`, `maven-publish.yml`, `pr-quality.yml`) เหลือแค่ `build.yml` ที่ใช้ JDK 25 + Maven 3.9.11
+- plugin รุ่นเก่าใน `pom.xml` ที่ไม่รองรับ JDK 25: `maven-compiler-plugin 3.1` → **3.14.0** (ใช้ `<release>`), `maven-resources-plugin 2.4.3` → **3.3.1**
+- ถอด plugin ที่ใช้เฉพาะตอนปล่อยขึ้น Maven Central ออก (`maven-javadoc-plugin 3.2.0`, `maven-source-plugin`, `nexus-staging-maven-plugin`) เพราะรุ่นเก่าพังกับ JDK/Maven ใหม่และไม่จำเป็นต่อการได้ jar
+วิธีใช้: push ทั้งโฟลเดอร์ขึ้น GitHub (ให้ `pom.xml` อยู่ root) → แท็บ **Actions** → รอบล่าสุด → ดาวน์โหลด **Artifacts**
+ถ้ายังไม่ผ่าน ให้เปิด log ของ step `Build` แล้วคัดลอกบรรทัดที่ขึ้นต้นด้วย `[ERROR]` มาให้ดู
+
 > ⚠️ ยังไม่เคย compile หรือทดสอบบนเซิร์ฟเวอร์จริง (ตรวจได้แค่ syntax และการอ้างอิงเมธอดภายในโมดูล)
 > ถ้า build ไม่ผ่านหรือเจอบั๊ก ส่ง error/อาการมาได้เลย
 
