@@ -1,0 +1,22 @@
+name: Build ProtectionStones (Jasmine Siege)
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - run: mvn -B package -DskipTests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProtectionStones-JasmineSiege
+          path: |
+            target/*.jar
+            !target/original-*.jar
+            !target/*-sources.jar
