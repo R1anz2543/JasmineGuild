@@ -1,0 +1,312 @@
+# alias ของ PS block ที่ใช้เป็น "ธงอาณาเขต" (ตั้งใน plugins/ProtectionStones/blocks/*.toml → alias = "jasmine_flag")
+territory-block-alias: "jasmine_flag"
+
+raid-flag:
+  material: RED_BANNER
+  name: "&c&lธง Raid"
+  price: 5000.0          # ราคาซื้อด้วย /siege buyraid (0 = ซื้อไม่ได้ ต้องให้แอดมินแจก)
+
+expansion:
+  max-level: 10
+  radius-per-level: 16   # รัศมีที่เพิ่มต่อ 1 เลเวล (ทั้ง X และ Z)
+  base-price: 10000.0    # ราคาเลเวลแรก
+  price-multiplier: 1.5  # ราคาเลเวลถัดไป = base * multiplier^เลเวลปัจจุบัน
+
+war:
+  max-allies: 10
+  accept-timeout-minutes: 1440     # ฝ่ายป้องกันมีเวลายอมรับกี่นาที
+  prep-minutes: 30                 # นับถอยหลังหลังยอมรับ ก่อนสงครามเริ่ม
+  duration-minutes: 90             # ระยะเวลาสงคราม
+  shield-hours: 48                 # เกราะคุ้มกันหลังสงครามจบ
+  declare-fee: 2000.0              # ค่าประกาศสงคราม จ่ายให้ฝ่ายป้องกันเมื่อยอมรับ (คืนให้ถ้าปฏิเสธ/หมดเวลา)
+  min-online-defenders: 1          # ผู้ป้องกันออนไลน์ขั้นต่ำเพื่อเริ่มสงคราม
+  max-start-delay-minutes: 30      # รอได้นานสุดกี่นาทีถ้าคนไม่ครบ ไม่งั้นยกเลิก
+  max-active-wars-per-attacker: 1
+  bossbar: true
+  broadcast: true                  # ประกาศเริ่ม/จบสงครามให้ทั้งเซิร์ฟ
+  # โล่ป้องกันสงคราม: หลังสงครามจบ (ทุกกรณี) อาณาเขตจะถูกประกาศสงครามไม่ได้ตามเวลานี้ เพื่อฟื้นฟูทรัพยากร
+  shield-on-admin-end: true        # แอดมิน /siege end แล้วให้โล่ด้วยหรือไม่
+  history-max: 200                 # เก็บประวัติสงครามล่าสุดกี่รายการ
+  # ตัดสินแพ้-ชนะเมื่อหมดเวลา: ฝ่ายโจมตีต้องได้คะแนน "มากกว่า" ฝ่ายป้องกันจึงชนะ
+  score:
+    kill-points: 10                # คะแนนต่อการสังหารผู้เล่นฝ่ายตรงข้ามในเขตสงคราม
+    block-points: 0.1              # คะแนนต่อบล็อกที่ฝ่ายโจมตีทุบสำเร็จ (10 บล็อก = 1 คะแนน)
+    defender-base-points: 30       # คะแนนตั้งต้นของฝ่ายป้องกัน (ฝ่ายโจมตีต้องทำให้เกินนี้)
+
+guild:
+  max-members: 20
+  create-cost: 0.0               # ค่าสร้างกิลด์ (Vault)
+  invite-expire-seconds: 300
+  name-min: 3
+  name-max: 16
+  tag-min: 2
+  tag-max: 5
+  default-color: AQUA            # สีทีมเริ่มต้น (ชื่อ ChatColor เช่น RED, GOLD, LIGHT_PURPLE)
+  friendly-fire: false           # ค่าเริ่มต้นของ "ยิงเพื่อนในกิลด์" (หัวหน้าสลับได้ใน GUI)
+  nametag-visibility: ALWAYS     # ป้ายชื่อเหนือหัว: ALWAYS / NEVER / FOR_OWN_TEAM / FOR_OTHER_TEAMS
+  collision: ALWAYS              # การชนกันของผู้เล่น: ALWAYS / NEVER / FOR_OWN_TEAM / FOR_OTHER_TEAMS
+  chat-tag-suffix: true          # เติม [TAG] ต่อท้ายชื่อในแชตสาธารณะ (ไม่แตะ prefix ของ LuckPerms)
+  color-name: true               # true = ชื่อผู้เล่นถูกย้อมสีทีม / false = ใช้แค่ [TAG] สีทีมท้ายชื่อ ไม่แตะสีชื่อ
+  chat-format: "&8[&aกิลด์&8] &f{player}&7: &f{message}"
+  members-can-declare: false     # false = เฉพาะรองหัวหน้าขึ้นไปประกาศสงครามได้
+  # ---------- ธง (ธงอาณาเขต / ธง Raid) ----------
+  # ธงอาณาเขต: 1 ชิ้นต่อกิลด์ (นับรวมที่ปักแล้ว + ไอเทมที่ซื้อ/ได้มาแต่ยังไม่ปัก) ไม่ว่าจะซื้อเอง (/ps get) หรือซื้อในร้านกิลด์
+  # ใช้ธงได้เฉพาะสมาชิกกิลด์ — ไอเทมธงผูกกับกิลด์ ยุบกิลด์/ออกจากกิลด์ = ใช้ไม่ได้ทันที
+  flag:
+    min-role-place: OFFICER        # ตำแหน่งขั้นต่ำที่ซื้อ/ปักธงอาณาเขตได้
+    min-role-use: OFFICER          # ตำแหน่งขั้นต่ำที่ขยายที่ดินด้วยธงของกิลด์ได้
+    on-disband: REMOVE             # เมื่อยุบกิลด์: REMOVE = ลบ region ธงอาณาเขตของกิลด์ทันที / KEEP = คง region ไว้ (แต่ไม่มีสิทธิ์ใช้ธงแล้ว)
+  # ---------- คลังกิลด์ ----------
+  vault:
+    base-pages: 1                  # จำนวนหน้าเริ่มต้นของคลัง (1 หน้า = 45 ช่อง) เพิ่มได้จากกิลด์ทรี "คลังกิลด์"
+    min-role-deposit: MEMBER       # ตำแหน่งขั้นต่ำที่ฝากของได้ (MEMBER / OFFICER / LEADER)
+    min-role-withdraw: OFFICER     # ตำแหน่งขั้นต่ำที่เบิกของได้ (กันคนมาล้างคลัง)
+    min-role-log: MEMBER           # ตำแหน่งขั้นต่ำที่ดูประวัติคลังได้
+    log-max: 500                   # เก็บประวัติล่าสุดกี่รายการต่อกิลด์
+    banned-materials: []           # ไอเทมที่ห้ามฝาก เช่น [BEDROCK, BARRIER]
+  # ---------- ธนาคาร / บริจาค ----------
+  bank:
+    min-donate: 100
+    donate-presets: [1000, 5000, 10000, 50000, 100000]   # ปุ่มบริจาคด่วน (สูงสุด 5 ปุ่ม)
+  # ---------- กิลด์ทรี (จ่ายด้วยเงินกองกลาง) ----------
+  tree:
+    upgrade-min-role: LEADER       # ตำแหน่งขั้นต่ำที่อัปเกรดได้
+    nodes:
+      vault:
+        name: "&6คลังกิลด์"
+        icon: CHEST
+        desc: "&7เพิ่มหน้าคลัง +1 หน้า (45 ช่อง) ต่อเลเวล"
+        costs: [20000, 50000, 100000, 200000]
+      members:
+        name: "&bขยายสมาชิก"
+        icon: PLAYER_HEAD
+        desc: "&7เพิ่มจำนวนสมาชิกสูงสุด +5 คนต่อเลเวล"
+        per-level: 5
+        costs: [15000, 40000, 90000]
+      shield:
+        name: "&9ป้อมปราการ"
+        icon: SHIELD
+        desc: "&7เพิ่มเวลาโล่ป้องกันสงคราม +12 ชม. ต่อเลเวล (เมื่อกิลด์ถูกโจมตี)"
+        per-level: 12
+        costs: [30000, 80000, 160000]
+  # ---------- ร้านค้ากิลด์ (ของสำหรับสู้รบ) ----------
+  shop:
+    min-role: OFFICER              # ตำแหน่งขั้นต่ำที่ซื้อได้ (ซื้อด้วยเงินกองกลาง ของเข้าคลังกิลด์)
+    multiplier: 3.0                # ราคาร้านกิลด์ = ราคาร้านค้าเซิร์ฟเวอร์ x ตัวคูณนี้
+    # สต็อกรายสัปดาห์: ของทุกอย่างในร้าน (ยกเว้นธงอาณาเขต) ซื้อได้ไม่เกิน weekly-stock "ชุด" ต่อสัปดาห์ เพื่อให้ผู้เล่นหมุนเงินในตลาดผู้เล่น
+    stock-scope: GUILD             # GUILD = นับแยกแต่ละกิลด์ / GLOBAL = สต็อกรวมทั้งเซิร์ฟเวอร์ (ใครมาก่อนได้ก่อน)
+    default-weekly-stock: 4        # ใช้กับสินค้าที่ไม่ได้ระบุ weekly-stock (0 = ไม่จำกัด)
+    reset-day: MONDAY              # วันที่รีเซ็ตสต็อก
+    reset-hour: 0                  # ชั่วโมงที่รีเซ็ต (0-23)
+    timezone: Asia/Bangkok         # เขตเวลาที่ใช้คำนวณการรีเซ็ต
+    # ⚠️ server-price ด้านล่างเป็นค่าตัวอย่าง ต้องแก้ให้ตรงกับราคาขาย/ซื้อในร้านค้าเซิร์ฟเวอร์ของคุณ
+    #    (ราคาของ "จำนวนต่อชุด" ที่ระบุใน amount) ส่วนของที่ใส่ price ตรง ๆ จะใช้ราคานั้นเลย ไม่คูณ
+    items:
+      raid_flag:
+        name: "&c&lธง Raid"
+        type: RAID_FLAG
+        icon: RED_BANNER
+        amount: 1
+        price: 15000
+        weekly-stock: 2
+      territory_flag:
+        name: "&d&lธงอาณาเขต"
+        type: TERRITORY_FLAG
+        icon: BEACON
+        amount: 1
+        price: 30000            # จำกัด 1 ชิ้นต่อกิลด์ (ไม่ใช้สต็อกรายสัปดาห์)
+      tnt:
+        name: "&cระเบิด TNT"
+        material: TNT
+        amount: 16
+        server-price: 800
+        weekly-stock: 4
+      respawn_anchor:
+        name: "&5Respawn Anchor"
+        material: RESPAWN_ANCHOR
+        amount: 1
+        server-price: 600
+        weekly-stock: 4
+      firework:
+        name: "&eพลุ"
+        material: FIREWORK_ROCKET
+        amount: 16
+        server-price: 200
+        weekly-stock: 4
+      golden_apple:
+        name: "&6แอปเปิ้ลทอง"
+        material: GOLDEN_APPLE
+        amount: 4
+        server-price: 600
+        weekly-stock: 4
+      ender_pearl:
+        name: "&3เอ็นเดอร์เพิร์ล"
+        material: ENDER_PEARL
+        amount: 8
+        server-price: 480
+        weekly-stock: 4
+  help-lines:
+    - "&6/guild &7- เปิดเมนูกิลด์ (GUI)"
+    - "&6/guild create <ชื่อ> [แท็ก] &7- สร้างกิลด์"
+    - "&6/guild invite <ผู้เล่น> &7- เชิญผู้เล่น"
+    - "&6/guild accept|decline [ชื่อกิลด์] &7- ตอบรับ/ปฏิเสธคำเชิญ"
+    - "&6/guild leave &7- ออกจากกิลด์"
+    - "&6/guild chat [ข้อความ] &7- แชตกิลด์ (ไม่ใส่ข้อความ = สลับโหมด)"
+
+help-lines:
+  - "&6/siege &7- เปิดเมนูสงคราม (สถานะสงคราม / คำขอประกาศสงคราม / ประวัติแพ้-ชนะ / โล่ป้องกัน)"
+  - "&6/siege ally <ผู้เล่น> &7- เพิ่มพันธมิตรฝั่งโจมตี"
+  - "&6/siege buyraid &7- ซื้อธง Raid"
+  - "&6/guild &7- เมนูกิลด์ (GUI)"
+  - "&7คลิกขวาที่ธงอาณาเขตเพื่อขยายที่ดิน / คลิกขวาด้วยธง Raid ในเขตศัตรูเพื่อประกาศสงคราม"
+
+messages:
+  prefix: "&8[&dJasmine Siege&8] &r"
+  no-perm: "&cคุณไม่มีสิทธิ์ใช้คำสั่งนี้"
+  only-player: "&cใช้ได้เฉพาะผู้เล่น"
+  err-not-territory: "&cตรงนี้ไม่ใช่อาณาเขตธง"
+  err-own: "&cคุณเป็นสมาชิกของอาณาเขตนี้ ประกาศสงครามกับตัวเองไม่ได้"
+  err-has-war: "&cอาณาเขตนี้มีสงครามค้างอยู่แล้ว"
+  err-shield: "&cอาณาเขตนี้ยังอยู่ในช่วงเกราะคุ้มกัน"
+  err-no-owner: "&cอาณาเขตนี้ไม่มีเจ้าของ"
+  err-too-many: "&cคุณมีสงครามที่กำลังดำเนินอยู่ถึงขีดจำกัดแล้ว"
+  err-eco: "&cระบบเงินยังไม่พร้อม (ต้องมี Vault + ปลั๊กอินเศรษฐกิจ)"
+  err-no-money: "&cเงินไม่พอ"
+  err-not-owner: "&cเฉพาะเจ้าของอาณาเขตเท่านั้น"
+  err-not-member: "&cคุณไม่ใช่สมาชิกของอาณาเขตนี้"
+  err-bad-state: "&cสถานะสงครามไม่ถูกต้อง"
+  err-no-request: "&cไม่มีคำขอสงครามที่รอคุณอยู่"
+  err-multiple: "&eมีคำขอหลายรายการ เลือกตอบจากเมนูที่เปิดให้"
+  err-player: "&cไม่พบผู้เล่นคนนั้น (ต้องออนไลน์)"
+  err-no-war: "&cคุณไม่ได้เป็นผู้ประกาศสงครามอยู่"
+  err-ally-max: "&cพันธมิตรเต็มแล้ว"
+  err-ally-defender: "&cผู้เล่นคนนี้เป็นสมาชิกฝั่งป้องกัน"
+  err-war-locked: "&cทำไม่ได้ขณะอาณาเขตมีสงคราม"
+  err-max: "&cอัปเกรดสูงสุดแล้ว"
+  err-overlap: "&cขยายไม่ได้ เพราะจะทับพื้นที่ของคนอื่น"
+  err-region-type: "&cรูปแบบ region ไม่รองรับการขยาย"
+  err-break-core: "&cธงอาณาเขตถูกปกป้อง ทำลายไม่ได้ระหว่างสงคราม"
+  err-not-participant: "&cสงครามนี้ไม่เกี่ยวกับคุณ"
+  expand-ok: "&aขยายอาณาเขตสำเร็จ! ขนาดใหม่ &f{size}x{size} &7(เลเวล {level})"
+  declare-ok: "&aส่งคำขอสงครามไปยังเจ้าของแล้ว รอการยอมรับ (หมดเวลาใน {time})"
+  war-request: "&c⚔ &f{attacker} &cต้องการประกาศสงครามกับ &f{region} &7(ค่าประกาศสงคราม &6{fee}&7, เหลือเวลา {time})"
+  pending-join: "&c⚔ มีคำขอสงครามจาก &f{attacker} &cรอคุณอยู่ (เหลือ {time}) พิมพ์ &f/siege &cเพื่อเปิดเมนูตอบรับ"
+  war-accepted: "&6สงครามถูกยอมรับ! &f{region} &6จะเริ่มในอีก &f{time}"
+  war-declined: "&eคำขอสงครามต่อ {region} ถูกปฏิเสธ (คืนเงินแล้ว)"
+  war-expired: "&eคำขอสงครามต่อ {region} หมดเวลา (คืนเงินแล้ว)"
+  war-started: "&c&l⚔ สงครามเริ่มแล้วที่ {region}! &7สิ้นสุดใน {time} (ธงอาณาเขตถูกปกป้อง)"
+  war-ended: "&a🏳 สงครามที่ {region} สิ้นสุดแล้ว ธงอาณาเขตกลับมาใช้งานปกติ"
+  war-cancelled-offline: "&eสงครามที่ {region} ถูกยกเลิก เพราะผู้เล่นไม่ครบตามกำหนด"
+  war-waiting: "&eสงครามที่ {region} ยังเริ่มไม่ได้ ต้องมีผู้เล่นออนไลน์ครบก่อน"
+  ally-added: "&aเพิ่ม &f{player} &aเป็นพันธมิตรแล้ว"
+  ally-notified: "&6คุณถูกเพิ่มเป็นพันธมิตรโจมตี {region}"
+  raid-given: "&aได้รับธง Raid"
+  raid-bought: "&aซื้อธง Raid สำเร็จ ({price})"
+  reload-ok: "&aรีโหลดแล้ว"
+  info-none: "&7ไม่มีสงครามที่นี่"
+  info-shield: "&bเกราะคุ้มกันเหลือ &f{time}"
+  info-war: "&cสงคราม: &f{state} &7| เหลือ &f{time}"
+  list-entry: "&7- &f{region} &7[{state}] ผู้โจมตี: {attacker}"
+  list-empty: "&7ไม่มีสงครามเกี่ยวกับคุณ"
+  state-PENDING: "รอการยอมรับ"
+  state-SCHEDULED: "นับถอยหลัง"
+  state-ACTIVE: "กำลังรบ"
+  bar-title: "&c⚔ สงคราม {region} &7| เหลือ {time}"
+  gui-title: "&8อาณาเขตปราสาท"
+  gui-close: "&c&l✖ ออกจากเมนู"
+  gui-info-name: "&6&lข้อมูลอาณาเขต"
+  gui-level: "&7เลเวล: &f{level}/{max}"
+  gui-size: "&7ขนาดปัจจุบัน: &f{size}x{size}"
+  gui-buy-name: "&a&lขยายอาณาเขต"
+  gui-next: "&7ขนาดถัดไป: &f{size}x{size}"
+  gui-price: "&7ราคา: &e{price}"
+  gui-click: "&aคลิกเพื่อซื้อ"
+  gui-max: "&c&lอัปเกรดสูงสุดแล้ว"
+  gui-war-name: "&c&lสถานะสงคราม"
+  gui-war-none: "&aสงบ ไม่มีสงคราม"
+  gui-war-shield: "&bเกราะคุ้มกันเหลือ {time}"
+  gui-war-state: "&7สถานะ: &f{state} &7เหลือ {time}"
+  err-own-guild: "&cเจ้าของ/สมาชิกเขตนี้อยู่กิลด์เดียวกับคุณ"
+  g-err-in-guild: "&cคุณอยู่ในกิลด์อยู่แล้ว"
+  g-err-no-guild: "&cคุณยังไม่มีกิลด์"
+  g-err-name: "&cชื่อกิลด์ไม่ถูกต้อง (3–16 ตัวอักษร ใช้ได้เฉพาะตัวอักษร/ตัวเลข/_/-)"
+  g-err-tag: "&cแท็กไม่ถูกต้อง (2–5 ตัวอักษร ใช้ได้เฉพาะตัวอักษร/ตัวเลข/_/-)"
+  g-err-name-taken: "&cชื่อกิลด์นี้ถูกใช้แล้ว"
+  g-err-tag-taken: "&cแท็กนี้ถูกใช้แล้ว"
+  g-err-rank: "&cตำแหน่งของคุณทำสิ่งนี้ไม่ได้"
+  g-err-self: "&cทำกับตัวเองไม่ได้"
+  g-err-target-in-guild: "&cผู้เล่นคนนี้มีกิลด์แล้ว"
+  g-err-full: "&cกิลด์เต็มแล้ว"
+  g-err-no-invite: "&cไม่พบคำเชิญ (อาจหมดอายุแล้ว)"
+  g-err-not-found: "&cไม่พบกิลด์/สมาชิกที่ระบุ"
+  g-err-leader-leave: "&cหัวหน้าออกไม่ได้ ให้โอนหัวหน้าหรือยุบกิลด์ก่อน"
+  g-err-in-war: "&cกิลด์กำลังมีสงคราม ทำสิ่งนี้ไม่ได้จนกว่าจะจบ"
+  g-prompt-name: "&eพิมพ์ &fชื่อกิลด์ &eในแชต (พิมพ์ &fcancel &eเพื่อยกเลิก)"
+  g-prompt-tag: "&eพิมพ์ &fแท็กกิลด์ &e2–5 ตัวอักษร หรือพิมพ์ &f- &eเพื่อสร้างอัตโนมัติ"
+  g-prompt-newtag: "&eพิมพ์ &fแท็กใหม่ &eในแชต (พิมพ์ &fcancel &eเพื่อยกเลิก)"
+  g-cancelled: "&7ยกเลิกแล้ว"
+  g-created: "&aสร้างกิลด์ &f{name} &aสำเร็จ! พิมพ์ /guild เพื่อจัดการ"
+  g-invite-sent: "&aส่งคำเชิญให้ &f{player} &aแล้ว"
+  g-invite-received: "&e{player} เชิญคุณเข้ากิลด์ {guild}"
+  g-pending-invites: "&eคุณมีคำเชิญเข้ากิลด์ {count} รายการ พิมพ์ /guild"
+  g-declined: "&7ปฏิเสธคำเชิญแล้ว"
+  g-welcome: "&aยินดีต้อนรับสู่กิลด์ &f{guild}"
+  g-joined: "&a{player} เข้าร่วมกิลด์"
+  g-left: "&e{player} ออกจากกิลด์"
+  g-left-you: "&eคุณออกจากกิลด์ {guild} แล้ว"
+  g-kicked: "&c{player} ถูกเตะออกจากกิลด์"
+  g-kicked-you: "&cคุณถูกเตะออกจากกิลด์ {guild}"
+  g-promoted: "&a{player} ได้เป็นรองหัวหน้า"
+  g-demoted: "&e{player} ถูกลดเป็นสมาชิก"
+  g-transfer: "&6{player} คือหัวหน้ากิลด์คนใหม่"
+  g-disbanded: "&cกิลด์ {guild} ถูกยุบแล้ว"
+  g-color: "&aเปลี่ยนสีทีมแล้ว"
+  g-tag: "&aเปลี่ยนแท็กเป็น [{tag}] แล้ว"
+  g-ff-on: "&cเปิดการยิงเพื่อนในกิลด์แล้ว"
+  g-ff-off: "&aปิดการยิงเพื่อนในกิลด์แล้ว"
+  g-chat-on: "&aเปิดแชตกิลด์ (ข้อความที่พิมพ์จะส่งเฉพาะกิลด์)"
+  g-chat-off: "&7ปิดแชตกิลด์"
+  war-result-attacker-win: "&c⚔ สงครามที่ {region} จบแล้ว — &6ฝ่ายโจมตีชนะ! &7(คะแนน {as} : {ds})"
+  war-result-defender-win: "&a🛡 สงครามที่ {region} จบแล้ว — &bฝ่ายป้องกันชนะ! &7(คะแนน {as} : {ds})"
+  war-result-admin: "&7สงครามที่ {region} ถูกแอดมินยุติ (ไม่นับแพ้-ชนะ)"
+  war-shield-started: "&b🛡 อาณาเขต {region} ได้รับ &fโล่ป้องกันสงคราม {hours} ชม. &bเพื่อฟื้นฟูทรัพยากร จะไม่มีใครประกาศสงครามได้จนกว่าโล่จะหมด"
+  war-cancelled-admin: "&eสงครามที่ {region} ถูกแอดมินยกเลิก"
+  war-request-cancelled: "&e{attacker} ยกเลิกคำขอสงครามต่อ {region} แล้ว"
+  war-cancel-ok: "&aยกเลิกคำขอสงครามต่อ {region} แล้ว (คืนเงินแล้ว)"
+  err-cancel-not-yours: "&cเฉพาะผู้ประกาศเท่านั้นที่ยกเลิกคำขอนี้ได้"
+  end-ok: "&aยุติ/ยกเลิกสงครามเรียบร้อย"
+  end-usage: "&eใช้: /siege end <ชื่อหรือไอดีอาณาเขต>"
+  vault-err-deposit-rank: "&cตำแหน่งของคุณฝากของเข้าคลังไม่ได้"
+  vault-err-withdraw-rank: "&cเฉพาะรองหัวหน้าขึ้นไปเท่านั้นที่เบิกของจากคลังได้"
+  vault-err-log-rank: "&cตำแหน่งของคุณดูประวัติคลังไม่ได้"
+  vault-err-full: "&cคลังเต็ม ใส่เพิ่มไม่ได้ (อัปเกรดคลังได้ที่กิลด์ทรี)"
+  vault-err-inv-full: "&cช่องเก็บของของคุณเต็ม เบิกได้ไม่ครบ ที่เหลือคืนเข้าคลังแล้ว"
+  vault-err-banned: "&cไอเทมชนิดนี้ฝากเข้าคลังไม่ได้"
+  vault-prompt-player: "&eพิมพ์ &fชื่อผู้เล่น &eที่ต้องการกรองประวัติ (พิมพ์ &f- &eเพื่อล้างตัวกรอง, &fcancel &eเพื่อยกเลิก)"
+  g-err-vault-not-empty: "&cต้องเบิกของในคลังออกให้หมดก่อน จึงจะยุบกิลด์ได้"
+  bank-prompt-amount: "&eพิมพ์ &fจำนวนเงิน &eที่จะบริจาคในแชต (พิมพ์ &fcancel &eเพื่อยกเลิก)"
+  bank-err-min: "&cยอดบริจาคต่ำกว่าขั้นต่ำที่กำหนด"
+  bank-err-number: "&cจำนวนเงินไม่ถูกต้อง"
+  bank-donated: "&6💰 {player} &eบริจาค &6{amount} &eเข้ากิลด์ &7(เงินกองกลาง: {balance})"
+  tree-err-rank: "&cตำแหน่งของคุณอัปเกรดกิลด์ทรีไม่ได้"
+  tree-err-max: "&cอัปเกรดสูงสุดแล้ว"
+  tree-err-bank: "&cเงินกองกลางกิลด์ไม่พอ"
+  tree-upgraded: "&a🌳 {player} อัปเกรด &f{node} &aเป็นเลเวล &f{level}"
+  shop-err-rank: "&cเฉพาะรองหัวหน้าขึ้นไปเท่านั้นที่ซื้อของร้านค้ากิลด์ได้"
+  shop-err-bank: "&cเงินกองกลางกิลด์ไม่พอ"
+  shop-err-vault-full: "&cคลังกิลด์เต็ม ใส่ของที่ซื้อไม่ได้ (เบิกของออกหรืออัปเกรดคลัง)"
+  shop-err-unavailable: "&cสินค้านี้ยังไม่พร้อมขาย"
+  shop-bought: "&aซื้อ &f{item} &a×{qty} สำเร็จ (-{price}) ของถูกส่งเข้าคลังกิลด์แล้ว"
+  bedrock-war-hint: "&7พิมพ์ &f/siege &7แล้วเลือก \"คำขอประกาศสงคราม\" เพื่อกด ✔ ตอบรับ หรือ ✖ ปฏิเสธ"
+  bedrock-invite-hint: "&7พิมพ์ &f/guild &7แล้วเลือก \"คำเชิญที่ได้รับ\" หรือพิมพ์ &f/guild accept {guild}"
+  flag-err-need-guild: "&cต้องเป็นสมาชิกกิลด์จึงจะใช้/ซื้อ/ปักธงได้"
+  flag-err-rank: "&cตำแหน่งของคุณใช้ธงนี้ไม่ได้ (ต้องเป็นรองหัวหน้าขึ้นไป)"
+  flag-err-limit: "&cกิลด์ของคุณมีธงอาณาเขตแล้ว (จำกัด 1 ชิ้นต่อกิลด์ รวมที่ปักแล้วและที่ซื้อไว้)"
+  flag-err-foreign: "&cธง/อาณาเขตนี้เป็นของกิลด์อื่น"
+  flag-placed: "&aปักธงอาณาเขตของกิลด์ &f{guild} &aแล้ว (กิลด์ละ 1 ธง)"
+  flag-revoked: "&c🚩 กิลด์ {guild} ถูกยุบ สิทธิ์การใช้ธงทั้งหมดถูกยกเลิกทันที"
+  flag-revoked-member: "&cคุณไม่ใช่สมาชิกกิลด์ {guild} แล้ว สิทธิ์ใช้ธงของกิลด์ถูกยกเลิก (ไอเทมธงของกิลด์ถูกลบ)"
+  flag-reset-ok: "&aรีเซ็ตสถานะธงอาณาเขตของกิลด์ {guild} แล้ว"
+  shop-err-flag-limit: "&cกิลด์ของคุณมีธงอาณาเขตแล้ว (จำกัด 1 ชิ้นต่อกิลด์ ซื้อเพิ่มไม่ได้)"
+  shop-err-stock: "&cสต็อกรายสัปดาห์ของสินค้านี้ไม่พอ (ดูจำนวนคงเหลือและเวลารีเซ็ตในเมนูร้าน)"
+  flag-adopt-ok: "&aผูกอาณาเขตที่ยืนอยู่เข้ากับกิลด์ {guild} แล้ว (นับเป็นธงอาณาเขต 1 ชิ้นของกิลด์)"
